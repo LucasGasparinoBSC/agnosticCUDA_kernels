@@ -1,0 +1,12 @@
+project(unitt_FEM1D)
+
+file(GLOB_RECURSE SRC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+set(HEADER_DIR ${CMAKE_CURRENT_LIST_DIR})
+file(GLOB HEADER_FILES ${HEADER_DIR}/*.h)
+
+include_directories(SYSTEM ${HEADER_DIR} ${FEM1D_INCLUDE_DIRS} ${linsolvers_INCLUDE_DIRS})
+
+add_executable(${PROJECT_NAME} ${SRC_FILES} ${HEADER_FILES})
+target_link_libraries(${PROJECT_NAME} FEM1D)
+
+add_test(NAME ${PROJECT_NAME} COMMAND ${PROJECT_NAME})
